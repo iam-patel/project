@@ -80,7 +80,7 @@ ringLoop();
 /* scroll effects */
 const venueImg=$('#venueImg');
 function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(y/h*100)+'%';nav.classList.add('solid');
-  const r=venueImg.parentElement.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){venueImg.style.transform=`translateY(${(r.top/innerHeight)*-80}px) scale(1.05)`;}}
+  const r=venueImg.parentElement.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){venueImg.style.transform=`translateY(${(r.top/innerHeight)*-80}px) scale(1)`;}}
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 /* ---------- THREE.JS HERO ---------- */
@@ -177,7 +177,7 @@ const clock=new THREE.Clock();
   if(aboutCard){
     const img=aboutCard.querySelector('img:not(.logo-float)');
     if(img){
-      gsap.fromTo(img,{scale:0.6,transformOrigin:'center center'},{scale:1,ease:'none',scrollTrigger:{trigger:'#about',start:'top 85%',end:'top 30%',scrub:true}});
+      gsap.fromTo(img,{scale:0.6,transformOrigin:'center center'},{scale:0.92,ease:'none',scrollTrigger:{trigger:'#about',start:'top 85%',end:'top 30%',scrub:true}});
     }
   }
 
@@ -215,4 +215,47 @@ gsap.fromTo(glow,{'--g1':'rgba(140,42,64,.42)','--g2':'rgba(232,207,142,.15)'},
   addEventListener('touchmove',e=>{if(e.touches[0]) setFromTouch(e.touches[0]);},{passive:true});
   addEventListener('touchend',clear,{passive:true});
   addEventListener('touchcancel',clear,{passive:true});
+})();
+
+/* hero word-by-word reveal + button pop */
+(function(){
+  const hero=document.querySelector('.hero');
+  if(!hero) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.classList.add('hero-animate');
+
+  function splitWords(node){
+    if(node.nodeType===3){
+      const text=node.textContent;
+      if(!text) return;
+      const frag=document.createDocumentFragment();
+      for(const ch of text){
+        if(/\s/.test(ch)){ frag.appendChild(document.createTextNode(ch)); }
+        else { const s=document.createElement('span'); s.className='hw'; s.textContent=ch; frag.appendChild(s); }
+      }
+      node.parentNode.replaceChild(frag,node);
+    } else if(node.nodeType===1 && !['BR','IMG','VIDEO','CANVAS','SCRIPT','STYLE'].includes(node.tagName)){
+      Array.from(node.childNodes).forEach(splitWords);
+    }
+  }
+
+  const textTargets=[
+    hero.querySelector('h1'),
+    hero.querySelector('.tag'),
+    hero.querySelector('.disc'),
+    hero.querySelector('.datebox .m'),
+    hero.querySelector('.facts')
+  ].filter(Boolean);
+  const boxTargets=[...hero.querySelectorAll('.datebox span.d')];
+
+  textTargets.forEach(splitWords);
+  boxTargets.forEach(b=>b.classList.add('hw'));
+  const words=hero.querySelectorAll('.hw');
+  const baseDelay=250;
+  const step=22;
+  words.forEach((w,i)=>{ setTimeout(()=>w.classList.add('in'), baseDelay + i*step); });
+
+  const btns=hero.querySelectorAll('.hero-cta .btn');
+  const btnDelay=baseDelay + words.length*step + 120;
+  btns.forEach((b,i)=>{ setTimeout(()=>b.classList.add('pop'), btnDelay + i*180); });
 })();
