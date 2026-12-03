@@ -309,6 +309,8 @@ footer{background:var(--ink);color:#bfa4a1;padding:70px 0 40px}
   .sec{padding:90px 0}
   .stats{grid-template-columns:1fr 1fr}
   .lead-grid,.info-grid{grid-template-columns:1fr}.flip.wide{grid-column:auto}
+  .lead-grid .person .in{padding-bottom:88px}
+  .lead-grid .person .in::after{width:52%;height:120px}
   .co-grid{grid-template-columns:1fr 1fr}
   .adv-grid{grid-template-columns:1fr}
   .stage3d{height:360px}
