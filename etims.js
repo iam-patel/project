@@ -80,7 +80,7 @@ ringLoop();
 /* scroll effects */
 const venueImg=$('#venueImg');
 function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(y/h*100)+'%';nav.classList.add('solid');
-  const r=venueImg.parentElement.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){venueImg.style.transform=`translateY(${(r.top/innerHeight)*-80}px) scale(1)`;}}
+  const r=venueImg.parentElement.getBoundingClientRect();if(window.innerWidth<=720){venueImg.style.transform='';}else if(r.top<innerHeight&&r.bottom>0){venueImg.style.transform=`translateY(${(r.top/innerHeight)*-80}px) scale(1)`;}}
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 /* ---------- THREE.JS HERO ---------- */

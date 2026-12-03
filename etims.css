@@ -297,7 +297,8 @@ footer{background:var(--ink);color:#bfa4a1;padding:70px 0 40px}
 @media (max-width:1020px){
   .nav ul{display:none}.burger{display:block}
   .nav ul.open{display:flex;position:fixed;inset:64px 0 auto 0;flex-direction:column;background:rgba(28,7,13,.96);padding:24px 6vw;gap:18px}
-  .about-grid,.dates-grid,.fee-grid,.venue,.duo{grid-template-columns:1fr;gap:50px}
+  .about-grid,.dates-grid,.fee-grid,.duo{grid-template-columns:1fr;gap:50px}
+  .venue{grid-template-columns:1fr;gap:0}
   .lead-grid{grid-template-columns:repeat(2,1fr)}
   .co-grid{grid-template-columns:repeat(3,1fr)}
   .info-grid{grid-template-columns:1fr 1fr}.flip.wide{grid-column:span 2}
@@ -344,7 +345,8 @@ footer{background:var(--ink);color:#bfa4a1;padding:70px 0 40px}
   .marquee .track{font-size:14px}
   .sec{padding:80px 0}
   .kicker{font-size:11px}.h2{font-size:clamp(26px,7vw,46px)}.lead{font-size:15px}
-  .about-grid,.dates-grid,.fee-grid,.venue,.duo{gap:30px}
+  .about-grid,.dates-grid,.fee-grid,.duo{gap:30px}
+  .venue{gap:0}
   .photo3d{height:400px}.about-txt p{font-size:15px}.photo3d .logo-float{display:none}
   .stats b{font-size:30px}
   .panel{padding:28px}.panel h3{font-size:22px}.duo .panel h3{font-size:20px}.duo .panel p{font-size:14px}.duo .panel:hover,.duo .panel.dark:hover,.duo .panel.touch-hover,.duo .panel.dark.touch-hover{transform:translateY(-3px) scale(1.01)}
